@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Pustaka Animasi AOS ala Canva -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  
+  <style>
+    /* Tema Warna: Hitam, Emas, Putih */
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #111;
+      color: #fff;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Sampul / Overlay Sebelum Dibuka */
+    #cover {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.95)), url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1964&auto=format&fit=crop') center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .cover-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5rem;
+      color: #d4af37;
+      margin-bottom: 10px;
+    }
+
+    .btn-buka {
+      padding: 12px 35px;
+      font-size: 1rem;
+      background-color: #d4af37;
+      color: #111;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+      transition: 0.3s;
+      margin-top: 15px;
+    }
+
+    .btn-buka:hover {
+      transform: scale(1.05);
+      background-color: #fff;
+    }
+
+    /* Konten Utama Undangan */
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: #1a1a1a;
+      border-left: 2px solid #d4af37;
+      border-right: 2px solid #d4af37;
+      min-height: 100vh;
+      box-shadow: 0 0 30px rgba(0,0,0,0.8);
+      box-sizing: border-box;
+    }
+
+    header {
+      text-align: center;
+      padding: 50px 20px 30px 20px;
+      background: linear-gradient(to bottom, #222, #1a1a1a);
+    }
+
+    .ornament {
+      color: #d4af37;
+      font-size: 1.5rem;
+      margin: 10px 0;
+    }
+
+    h2 {
+      font-family: 'Great Vibes', cursive;
+      color: #d4af37;
+      font-size: 2.5rem;
+      margin: 10px 0;
+    }
+
+    /* Pengaturan Foto Anak + Efek Mengambang Lembut */
+    .foto-anak {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 3px solid #d4af37;
+      object-fit: cover;
+      margin: 20px auto 10px auto;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+      display: block;
+      animation: floatAnimation 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatAnimation {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .nama-anak {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #fff;
+      margin: 15px 0 5px 0;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .ortu {
+      font-size: 0.9rem;
+      color: #ccc;
+      font-style: italic;
+    }
+
+    .section {
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 1px solid #333;
+    }
+
+    .doa {
+      font-style: italic;
+      color: #bbb;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .waktu-tempat {
+      background: rgba(212, 175, 55, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 10px;
+      padding: 25px;
+      margin-top: 20px;
+    }
+
+    .waktu-tempat h3 {
+      color: #d4af37;
+      margin-bottom: 5px;
+      margin-top: 0;
+    }
+
+    /* Pengaturan Gambar Denah */
+    .denah-img {
+      width: 100%;
+      max-width: 360px;
+      border: 2px solid #d4af37;
+      border-radius: 8px;
+      margin: 20px 0 10px 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      background-color: #fff;
+    }
+
+    .btn-maps {
+      display: inline-block;
+      padding: 11px 28px;
+      background-color: #d4af37;
+      color: #111;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 25px;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(212,175,55,0.3);
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    .btn-maps:hover {
+      background-color: #fff;
+      transform: scale(1.05);
+    }
+
+    /* Tombol Kontrol Musik Mengambang + Efek Berputar Lambat */
+    #music-control {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #d4af37;
+      color: #111;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      animation: spinAnimation 8s linear infinite;
+    }
+    
+    @keyframes spinAnimation {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bg-music" loop>
+    <source src="https://archive.org/download/MHRZEN/Maher%20Zain%20-%20Alhamdulillah.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Bagian Cover Terbuka Ke Atas -->
+  <div id="cover">
+    <div class="ornament">⚜️ Undangan Khitanan ⚜️</div>
+    <div class="cover-title">Mohammad Rafa Hardiansyah</div>
+    <p style="color: #ccc; margin: 0;">Sabtu, 11 Juli 2026</p>
+    <button class="btn-buka" onclick="bukaUndangan()">Lihat Undangan</button>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="ornament" data-aos="fade-down" data-aos-delay="200">⚜️ Tasyakuran Khitanan ⚜️</div>
+      <p style="font-size: 0.85rem; letter-spacing: 2px; color: #aaa; margin-bottom: 25px;" data-aos="fade-down" data-aos-delay="300">ASSALAMU'ALAIKUM WR. WB.</p>
+      
+      <p style="font-size: 0.95rem; line-height: 1.6; color: #e0e0e0; margin-bottom: 10px;" data-aos="fade-up" data-aos-delay="400">
+        Dengan memohon Rahmat dan Ridho Allah SWT, kami bermaksud menyelenggarakan Tasyakuran Khitanan putra kami :
+      </p>
+
+      <!-- Foto dengan Animasi Zoom Pop up -->
+      <img class="foto-anak" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiZ5_a5KY7vQ6kgZzwaVZMO-pmfRW3QG_i6jPw62meqchJX3eGxrzs2KnvCr2ch7gMPMAiL2czHJPywxU5W0pt57_EUPiiK9wCOWnkXjYOKBexZDSapVFQ3Fe44nyFVlsPECXDBGxoUqsKqKmaCdz-_kgzf5eWhHE2XNxZPvAXy34ypolBwxKMCl8oDj95C/s320/rafa1.png" alt="Foto Mohammad Rafa Hardiansyah" data-aos="zoom-in" data-aos-delay="600">
+
+      <div class="nama-anak" data-aos="fade-up" data-aos-delay="700">Muhammad Rafa Hardiansyah</div>
+      <div class="ortu" data-aos="fade-up" data-aos-delay="800">Putra dari Bpk. Andri Hardian (Alm) & Ibu Dika Tri Kusumastuti</div>
+    </header>
+
+    <!-- Animasi Slide dari Kiri -->
+    <div class="section" data-aos="fade-right">
+      <p class="doa">
+        "Ya Allah, muliakanlah anak kami ini, panjangkanlah umurnya, terangilah hatinya, teguhkanlah imannya, perbaikilah amalnya, lapangkanlah rezekinya, dan dekatkanlah ia kepada kebaikan serta jauhkanlah ia dari keburukan. Jadikanlah ia anak yang saleh, berbakti kepada kedua orang tua, agama, bangsa, dan negara. Amin."
+      </p>
+    </div>
+
+    <!-- Animasi Slide dari Kanan -->
+    <div class="section" data-aos="fade-left">
+      <h2>Waktu & Tempat</h2>
+      
+      <div class="waktu-tempat">
+        <h3>📅 Hari & Tanggal</h3>
+        <p style="font-weight: bold; font-size: 1.1rem; margin: 5px 0;">Sabtu, 11 Juli 2026</p>
+        
+        <h3 style="margin-top: 25px;">📍 Lokasi Acara</h3>
+        <p style="margin: 5px 0; line-height: 1.6; color: #ddd;">
+          Jl. Maduraga No. 22 Pagedangan<br>
+          RT 26/03 Adiwerna, Tegal
+        </p>
+      </div>
+    </div>
+
+    <!-- Animasi Zoom dari Bawah -->
+    <div class="section" data-aos="zoom-in-up">
+      <h2>Denah Lokasi</h2>
+      <p style="font-size: 0.9rem; color: #ccc; margin-bottom: 0;">Petunjuk arah menuju lokasi acara:</p>
+      
+      <img class="denah-img" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh6mXdRNPyRhF7zkzILZdaIytIWnTMNMTH0b0aSgaw3FYa_9GiUqqbOSKmaBzE0a4-Y1Rptw8glFpnqmdEhfZWIZDxbY5LQhQuNcryKJItZ3PfLcUNGz0okeBaO0u9fCUw1UvGLzJCI0MP0-qSiTJb4Yat4n7ljB7mndUZ4lcSX43Z7tlHl9PT-zTqQ2r94/s2424/denah.jpg" alt="Denah Lokasi Khitanan Rafa">
+      
+      <br>
+      <a class="btn-maps" href="#" target="_blank">🗺️ Navigasi Google Maps</a>
+    </div>
+
+    <!-- Animasi Penutup Memudar dari Bawah -->
+    <div class="section" style="border: none; padding-bottom: 80px;" data-aos="fade-up">
+      <p class="doa">
+        Kesan yang mendalam akan terukir dihati kami, apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada anak kami. Atas kehadiran dan do'a restunya kami ucapkan terima kasih.
+      </p>
+      <p style="font-size: 0.9rem; margin-top: 40px; color: #aaa; letter-spacing: 1px;">WASSALAMU'ALAIKUM WR. WB.</p>
+      
+      <div style="margin-top: 30px;">
+        <p style="font-size: 0.8rem; color: #aaa; margin-bottom: 5px;">Kami yang berbahagia:</p>
+        <p style="font-weight: bold; color: #d4af37; font-size: 1rem; margin: 0;">Kel. Bpk. Andri Hardian (Alm)</p>
+        <p style="font-weight: bold; color: #d4af37; font-size: 1rem; margin: 0;">Ibu Dika Tri Kusumastuti</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="music-control" onclick="toggleMusic()">🎵</div>
+
+  <!-- Memanggil Script AOS & Menginisiasi Animasi -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    function bukaUndangan() {
+      document.getElementById("cover").style.transform = "translateY(-100%)";
+      
+      // Mengaktifkan sistem sensor scroll AOS sesaat setelah cover terbuka
+      setTimeout(function() {
+        AOS.init({
+          duration: 1000, // Durasi pergerakan elemen (1 detik)
+          once: true      // Animasi hanya bergerak sekali sewaktu digulir ke bawah
+        });
+      }, 400);
+
+      var music = document.getElementById("bg-music");
+      music.play().catch(function(error) {
+        console.log("Autoplay ditahan browser.");
+      });
+    }
+
+    function toggleMusic() {
+      var music = document.getElementById("bg-music");
+      var musicBtn = document.getElementById("music-control");
+      if (music.paused) {
+        music.play();
+        musicBtn.style.animationPlayState = "running";
+      } else {
+        music.pause();
+        musicBtn.style.animationPlayState = "paused";
+      }
+    }
+  </script>
+</body>
+</html>
